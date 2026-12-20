@@ -1,0 +1,101 @@
+{
+  "name": "otya-english",
+  "version": "2.0.0",
+  "description": "Otya English — All-in-One English Reader, Active Vocab, Anki Refresher & Voyage Desktop Studio",
+  "author": "Otya English",
+  "private": true,
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "verify:flow": "node scripts/verify-knowledge-flow.mjs",
+    "prepare:electron": "node scripts/prepare-electron.mjs",
+    "electron:dev": "electron .",
+    "dist:mac": "npm run build && npm run prepare:electron && electron-builder --mac",
+    "dist:win": "npm run build && npm run prepare:electron && electron-builder --win",
+    "dist:dir": "npm run build && npm run prepare:electron && electron-builder --dir"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "diff": "^9.0.0",
+    "lucide-react": "^1.87.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/diff": "^7.0.2",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  },
+  "build": {
+    "appId": "app.otya.english",
+    "productName": "Otya English",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build-resources"
+    },
+    "npmRebuild": false,
+    "files": [
+      "electron/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "standalone-bundle",
+        "to": "standalone",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "standalone-bundle/node_modules",
+        "to": "standalone/node_modules",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.education",
+      "icon": "build-resources/icon.icns",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "icon": "build-resources/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

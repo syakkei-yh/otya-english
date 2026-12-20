@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Arimo", "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Segoe UI", sans-serif;
+  --font-display: "Instrument Serif", Georgia, "Hiragino Mincho ProN", serif;
+  --font-serif: "Gelasio", "Iowan Old Style", Georgia, "Hiragino Mincho ProN", serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --bg-warm: #f4f0e9;
+  --bg-white: #ffffff;
+  --bg-grey: #dddcd6;
+  --olive: #55563f;
+  --olive-ink: #323325;
+  --olive-light: #d5d4c5;
+  --olive-rule: #c9cbb6;
+  --lime: #f3eba8;
+  --lime-lookup: #faf6d8;
+  --lime-highlight: #f5eebd;
+  --hairline: #aaaaaa;
+  --muted: #7c7d6b;
+  --muted-light: #969787;
+  --accent-green: #008658;
+  --shadow-article: 0 12px 28px rgba(85, 86, 63, 0.075);
+  --shadow-lookup: 0 10px 24px rgba(85, 86, 63, 0.065);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-warm);
+  color: var(--olive-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "palt" 1;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.ed-card {
+  background-color: var(--bg-white);
+  border-radius: 20px;
+  border: 1px solid rgba(201, 203, 182, 0.72);
+  box-shadow: var(--shadow-article);
+}
+
+.ed-group {
+  background-color: var(--bg-white);
+  border-radius: 18px;
+  border: 1px solid var(--olive-rule);
+}
+
+.ed-kicker {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.otya-lime-card {
+  background-color: var(--lime-lookup);
+  border-radius: 20px;
+  border: 1px solid rgba(186, 184, 166, 0.55);
+  box-shadow: var(--shadow-lookup);
+}
+
+/* Refined, borderless yellow highlighter marker strokes for English Reader */
+.otya-marker-active {
+  background-image: linear-gradient(
+    transparent 16%,
+    rgba(241, 226, 134, 0.85) 16%,
+    rgba(241, 226, 134, 0.85) 92%,
+    transparent 92%
+  );
+  border-radius: 3px;
+  padding: 0 2px;
+  margin: 0 -2px;
+}
+
+.otya-marker-saved {
+  background-image: linear-gradient(
+    transparent 52%,
+    rgba(243, 234, 174, 0.88) 52%,
+    rgba(243, 234, 174, 0.88) 94%,
+    transparent 94%
+  );
+  border-radius: 2px;
+  padding: 0 1px;
+  margin: 0 -1px;
+}
+
+.otya-marker-hover:hover {
+  background-image: linear-gradient(
+    transparent 30%,
+    rgba(246, 240, 198, 0.72) 30%,
+    rgba(246, 240, 198, 0.72) 92%,
+    transparent 92%
+  );
+  border-radius: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rendering performance utilities (zero visual impact) */
+.otya-sticky-header {
+  transform: translate3d(0, 0, 0);
+  contain: layout style;
+}
+
+.otya-history-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 130px;
+}
+
+.otya-table-container {
+  contain: layout style;
+}
+
+/* Tactile motion keyframes inspired by Liquid Glass (flat Direction 5 visuals) */
+@keyframes otya-in {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(4px);
+  }
+}
+
+.otya-motion-in {
+  animation: otya-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes otya-letter {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(3px);
+  }
+}
+
+.otya-motion-letter {
+  display: inline-block;
+  white-space: pre;
+  animation: otya-letter 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--otya-c, 0) * 10ms);
+}
+
+@keyframes otya-draw {
+  from {
+    stroke-dashoffset: 25;
+  }
+}
+
+.otya-motion-draw {
+  stroke-dasharray: 25;
+  animation: otya-draw 0.42s cubic-bezier(0.65, 0, 0.35, 1) 0.12s both;
+}
+
+@keyframes otya-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.otya-motion-spin {
+  animation: otya-spin 0.8s linear infinite;
+}
+
+@keyframes otya-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes otya-breathe {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .otya-motion-draw {
+    animation: none;
+  }
+  .otya-motion-in,
+  .otya-motion-letter {
+    animation: otya-fade 0.15s ease-out both;
+  }
+  .otya-motion-spin {
+    animation: otya-breathe 1.6s ease-in-out infinite;
+  }
+}

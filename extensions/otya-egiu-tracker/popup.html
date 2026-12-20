@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otya EGIU Tracker</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-title">Otya EGIU</span>
+        <span class="brand-sub">5th Ed · Language</span>
+      </div>
+      <span id="statusPill" class="pill pill-idle">待機中</span>
+    </header>
+
+    <section class="summary-bar">
+      <div class="stat">
+        <span class="stat-label">今日</span>
+        <span id="todayTime" class="stat-value">0.0分</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Voyage</span>
+        <span id="todayKm" class="stat-value">+0 km</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">完了</span>
+        <span id="completedRatio" class="stat-value">0 / 145</span>
+      </div>
+    </section>
+
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <div id="hostWarning" class="warning hidden">
+      Native Host に接続できません。<code>install_native_host.sh</code> を実行してください。
+      <div id="hostErrorText" class="warning-detail"></div>
+    </div>
+
+    <section class="card">
+      <div class="card-row">
+        <label for="unitSelect" class="section-label">現在の Unit</label>
+        <span id="sourceBadge" class="source-badge">未検出</span>
+      </div>
+
+      <select id="unitSelect" class="unit-select"></select>
+
+      <div id="unitMeta" class="unit-meta">
+        <span id="unitSection" class="meta-text">セクション未選択</span>
+        <span id="unitTime" class="meta-mono">累計 0分</span>
+      </div>
+
+      <div class="status-segment" id="statusSegment">
+        <button data-status="not_started" class="seg-btn">未着手</button>
+        <button data-status="in_progress" class="seg-btn">学習中</button>
+        <button data-status="completed" class="seg-btn">完了</button>
+      </div>
+
+      <div class="action-row">
+        <button id="completeBtn" class="btn btn-primary">完了（周回 +1）</button>
+        <button id="reviewBtn" class="btn btn-outline">要復習</button>
+      </div>
+
+      <div class="rounds-row">
+        <span id="roundsText" class="meta-mono">完了回数: 0周</span>
+        <button id="calibrateBtn" class="link-btn hidden">このページ位置を記憶</button>
+      </div>
+
+      <div class="note-area">
+        <label for="noteInput" class="section-label">ひとことメモ</label>
+        <textarea id="noteInput" rows="2" placeholder="間違えた問題やポイント（例: 12.2 since/for の使い分け）"></textarea>
+        <div class="note-footer">
+          <span id="saveNotice" class="save-notice"></span>
+          <button id="saveNoteBtn" class="btn btn-small">メモを保存</button>
+        </div>
+      </div>
+    </section>
+
+    <details class="debug-panel">
+      <summary>接続・検出デバッグ情報</summary>
+      <div class="debug-body">
+        <div>Host: <span id="dbgHost">-</span></div>
+        <div>Page param: <span id="dbgPage">-</span> (Unit1開始P: <span id="dbgOffset">-</span>)</div>
+        <div>DOM hint: <span id="dbgHint">-</span></div>
+        <div>未送信秒 / キュー: <span id="dbgPending">-</span></div>
+        <button id="pingBtn" class="btn btn-small" style="margin-top:6px;">Native Host 再接続</button>
+      </div>
+    </details>
+  </div>
+
+  <script src="egiu_units.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

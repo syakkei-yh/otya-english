@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "Otya EGIU Tracker",
+  "version": "1.1.0",
+  "description": "Tracks English Grammar in Use (Cambridge One eBook) study time and Unit 1–145 progress directly into Otya English (Win/Mac, no Python required).",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv+ZsEWMOIOD4ESH5dUMYUD6kiDIfE05PjaxvtzXeqHdYm6xE2dVZYm+lZ22cVbw80EEObJZJShCoLMTc0F4Eh8p44v6+GFW8ARAWiBjUrKFx5dQp744YOsU2iHt+bKXmKY/tFb7LZu0GO0nAfdy19bvVc6sG1Eq924FGL3BYyZL3PtMlQBrd3PX8ZqXAewDE/TwfI9FHTAbEBGtokd/eFL4Lr4CzbU1W3B+ZB/R+VEpTEM+Qt9Hg/BVi7fbytCcHoiYq72TALgtGP8DWAJKaUkhDwPZKc3swhEQIxy5fWZnQ3D7SvvTuhodD+2zf+wH+pY9iMHZR+7YlPRlnasKQBQIDAQAB",
+  "permissions": [
+    "tabs",
+    "idle",
+    "storage",
+    "nativeMessaging",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.cambridgeone.org/*",
+    "https://*.cambridgeone.org/*",
+    "http://127.0.0.1/*",
+    "http://localhost/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.cambridgeone.org/*",
+        "https://*.cambridgeone.org/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "all_frames": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Otya EGIU Tracker",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
