@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     "*": [
       "standalone-bundle/**",
       "build-resources/**",
+      "docs/**",
+      "extensions/**",
       "electron/**",
       ".git/**",
       "dist/mac*/**",

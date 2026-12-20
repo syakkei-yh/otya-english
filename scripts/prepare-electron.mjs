@@ -19,6 +19,7 @@ const excludedRootEntries = new Set([
   "dist",
   "standalone-bundle",
   "build-resources",
+  "docs",
   "electron",
   "extensions",
   "src",
