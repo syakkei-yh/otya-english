@@ -13,8 +13,8 @@
     "verify:flow": "node scripts/verify-knowledge-flow.mjs",
     "prepare:electron": "node scripts/prepare-electron.mjs",
     "electron:dev": "electron .",
-    "dist:mac": "npm run build && npm run prepare:electron && electron-builder --mac",
-    "dist:win": "npm run build && npm run prepare:electron && electron-builder --win",
+    "dist:mac": "npm run build && npm run prepare:electron && electron-builder --mac --publish never",
+    "dist:win": "npm run build && npm run prepare:electron && electron-builder --win --publish never",
     "dist:dir": "npm run build && npm run prepare:electron && electron-builder --dir"
   },
   "dependencies": {

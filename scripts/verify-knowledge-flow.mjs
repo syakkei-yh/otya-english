@@ -27,12 +27,15 @@ const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "otya-flow-verify-"));
 process.env.OTYA_DATA_DIR = path.join(tmpRoot, "data");
 process.env.OTYA_HUB_DB_PATH = path.join(tmpRoot, "english_hub.db");
 
+let activeDb = null;
+
 async function main() {
   const dbMod = await import("../src/lib/db.ts");
   const flowMod = await import("../src/lib/knowledgeFlow.ts");
   const readerMod = await import("../src/lib/reader.ts");
 
   const db = dbMod.getDb();
+  activeDb = db;
 
   // Seed one productive word so getCandidateWords activates productive_eligible = 1 filter
   dbMod.upsertWords([
@@ -201,5 +204,14 @@ main()
     process.exitCode = 1;
   })
   .finally(() => {
-    fs.rmSync(tmpRoot, { recursive: true, force: true });
+    try {
+      activeDb?.close?.();
+    } catch {
+      // ignore close errors
+    }
+    try {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    } catch {
+      // Windows may briefly hold SQLite WAL handles until process exit
+    }
   });
